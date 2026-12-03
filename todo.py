@@ -1,14 +1,28 @@
 # todo.py
+import json
+import os
 import sys
 
-taches = []
+FICHIER = "taches.json"
+
+def charger_taches():
+    if not os.path.exists(FICHIER):
+        return []
+    with open(FICHIER, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def sauvegarder_taches(taches):
+    with open(FICHIER, "w", encoding="utf-8") as f:
+        json.dump(taches, f, ensure_ascii=False, indent=2)
 
 def ajouter_tache(titre):
-    tache = {"titre": titre, "faite": False}
-    taches.append(tache)
+    taches = charger_taches()
+    taches.append({"titre": titre, "faite": False})
+    sauvegarder_taches(taches)
     print(f"Tâche ajoutée : {titre}")
 
 def lister_taches():
+    taches = charger_taches()
     if not taches:
         print("Aucune tâche.")
         return

@@ -30,12 +30,20 @@ def lister_taches():
         statut = "✔" if tache["faite"] else " "
         print(f"{numero}. [{statut}] {tache['titre']}")
 
+def terminer_tache(numero):
+    taches = charger_taches()
+    taches[numero - 1]["faite"] = True
+    sauvegarder_taches(taches)
+    print(f"Tâche {numero} terminée : {taches[numero - 1]['titre']}")
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage : python todo.py [ajouter <titre> | lister]")
+        print("Usage : python todo.py [ajouter <titre> | lister | terminer <numero>]")
     elif sys.argv[1] == "ajouter" and len(sys.argv) > 2:
         ajouter_tache(sys.argv[2])
     elif sys.argv[1] == "lister":
         lister_taches()
+    elif sys.argv[1] == "terminer" and len(sys.argv) > 2:
+        terminer_tache(int(sys.argv[2]))
     else:
         print("Commande inconnue.")

@@ -32,6 +32,9 @@ def lister_taches():
 
 def terminer_tache(numero):
     taches = charger_taches()
+    if numero < 1 or numero > len(taches):
+        print(f"Erreur : la tâche {numero} n'existe pas.")
+        return
     taches[numero - 1]["faite"] = True
     sauvegarder_taches(taches)
     print(f"Tâche {numero} terminée : {taches[numero - 1]['titre']}")
@@ -44,6 +47,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "lister":
         lister_taches()
     elif sys.argv[1] == "terminer" and len(sys.argv) > 2:
-        terminer_tache(int(sys.argv[2]))
-    else:
-        print("Commande inconnue.")
+        if sys.argv[2].isdigit():
+            terminer_tache(int(sys.argv[2]))
+        else:
+            print("Erreur : le numéro doit être un nombre entier.")
